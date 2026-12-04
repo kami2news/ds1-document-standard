@@ -65,18 +65,27 @@ function layouts(pres, docName) {
   ];
   const num = { x: PT(colX(10)), y: PT(G.footTop), w: PT(spanW(2)), h: PT(G.footH), fontSize: T.caption, color: C.ink3, fontFace: FONT, align: 'right', valign: 'middle' };
   const body = (name, x, w, text) => ({ placeholder: { options: { name, type: 'body', x: PT(x), y: PT(G.bodyTop), w: PT(w), h: PT(G.bodyH), fontSize: T.body, lineSpacing: LH[T.body], paraSpaceAfter: S.md, color: C.ink, fontFace: FONT, valign: 'top', margin: 0, lang: LANG }, text } });
-  // 表紙: しるし・題名・副題を本文の領域の中で上から置き、版の日付は柱の行の上 / cover blocks stack inside the body area
+  // 表紙（2026-12-04「紺の筋と下の帯」。KM1 D66 の紺の筋と同じ考え）: 題名は黒の太字で、下に紺の太い罫。下に紺の帯を敷き、発表者・日付を白で入れる
+  // Cover: ink title over a thick navy rule; a navy band at the bottom carries presenter and date in white
+  const CV = { titleY: 128, titleH: 2 * LH[40], rule: 4, bandY: 432 };
+  CV.ruleY = CV.titleY + CV.titleH + S.md;                 // 244
+  CV.subY = CV.ruleY + CV.rule + S.xl;                     // 268
   pres.defineSlideMaster({ title: 'DS1 表紙 / Title', background: { color: 'FFFFFF' },
     objects: [
-      { rect: { x: PT(G.side), y: PT(152), w: PT(62), h: PT(17), fill: { color: C.brand }, line: { type: 'none' } } },  // 表紙のしるし（PDF と同じ 22 × 6mm）
-      { placeholder: { options: { name: 'title', type: 'title', x: PT(G.side), y: PT(184), w: PT(spanW(10)), h: PT(2 * LH[40]), fontSize: T.largeTitle, lineSpacing: LH[40], bold: true, color: C.brand, fontFace: FONT, valign: 'top', align: 'left', margin: 0, lang: LANG }, text: '題名 / Title' } },
-      { placeholder: { options: { name: 'subtitle', type: 'body', x: PT(G.side), y: PT(184 + 2 * LH[40] + S.xxl), w: PT(spanW(10)), h: PT(2 * LH[24]), fontSize: T.body, lineSpacing: LH[24], color: C.ink2, fontFace: FONT, valign: 'top', margin: 0, lang: LANG }, text: '副題 / Subtitle' } },
-      { placeholder: { options: { name: 'meta', type: 'body', x: PT(G.side), y: PT(G.bodyBottom - 3 * LH[20]), w: PT(G.contentW), h: PT(3 * LH[20]), fontSize: T.small, lineSpacing: LH[20], color: C.ink3, fontFace: FONT, valign: 'bottom', margin: 0, lang: LANG }, text: '発表者・日付／文献紹介では著者・誌名・年（3 行まで）/ Presenter, date; or the cited paper (up to 3 lines)' } },   // 12 列・3 行。文献紹介の書誌も入る / 12 columns, 3 lines
+      { rect: { x: PT(G.side), y: PT(CV.ruleY), w: PT(G.contentW), h: PT(CV.rule), fill: { color: C.brand }, line: { type: 'none' } } },   // 題名の下の紺の筋 / navy rule
+      { rect: { x: 0, y: PT(CV.bandY), w: PT(W), h: PT(H - CV.bandY), fill: { color: C.brand }, line: { type: 'none' } } },             // 下の紺の帯 / bottom band
+      { placeholder: { options: { name: 'title', type: 'title', x: PT(G.side), y: PT(CV.titleY), w: PT(G.contentW), h: PT(CV.titleH), fontSize: T.largeTitle, lineSpacing: LH[40], bold: true, color: C.ink, fontFace: FONT, valign: 'bottom', align: 'left', margin: 0, lang: LANG }, text: '題名 / Title' } },
+      { placeholder: { options: { name: 'subtitle', type: 'body', x: PT(G.side), y: PT(CV.subY), w: PT(G.contentW), h: PT(2 * LH[24]), fontSize: T.body, lineSpacing: LH[24], color: C.ink2, fontFace: FONT, valign: 'top', margin: 0, lang: LANG }, text: '副題 / Subtitle' } },
+      { placeholder: { options: { name: 'meta', type: 'body', x: PT(G.side), y: PT(CV.bandY + S.md), w: PT(G.contentW), h: PT(3 * LH[20]), fontSize: T.small, lineSpacing: LH[20], color: 'FFFFFF', fontFace: FONT, valign: 'middle', margin: 0, lang: LANG }, text: '発表者・日付／文献紹介では著者・誌名・年（3 行まで）/ Presenter, date; or the cited paper (up to 3 lines)' } },   // 帯の中・12 列・3 行 / in the band, 12 columns, 3 lines
     ] });
-  pres.defineSlideMaster({ title: 'DS1 区切り / Section', background: { color: C.muted },
+  // 区切り: 白地に章の番号（68・紺）、題名（40・黒）、題名の下に紺の太い罫 / section: big navy number, ink title over a navy rule
+  const SC = { numY: 156, titleY: 156 + LH[68] + S.sm };   // 番号 156〜248、題名 256〜308
+  SC.ruleY = SC.titleY + LH[40] + S.md;                    // 320
+  pres.defineSlideMaster({ title: 'DS1 区切り / Section', background: { color: 'FFFFFF' },
     objects: [
-      { placeholder: { options: { name: 'number', type: 'body', x: PT(G.side), y: PT(184), w: PT(spanW(4)), h: PT(LH[24]), fontSize: T.body, bold: true, color: C.brand, fontFace: FONT, margin: 0, lang: LANG }, text: '01' } },
-      { placeholder: { options: { name: 'title', type: 'title', x: PT(G.side), y: PT(184 + LH[24] + S.lg), w: PT(spanW(10)), h: PT(2 * LH[40]), fontSize: T.largeTitle, lineSpacing: LH[40], bold: true, color: C.ink, fontFace: FONT, valign: 'top', align: 'left', margin: 0, lang: LANG }, text: '章の題名 / Section title' } },
+      { rect: { x: PT(G.side), y: PT(SC.ruleY), w: PT(G.contentW), h: PT(CV.rule), fill: { color: C.brand }, line: { type: 'none' } } },
+      { placeholder: { options: { name: 'number', type: 'body', x: PT(G.side), y: PT(SC.numY), w: PT(spanW(4)), h: PT(LH[68]), fontSize: T.display, lineSpacing: LH[68], bold: true, color: C.brand, fontFace: FONT, valign: 'bottom', margin: 0, lang: LANG }, text: '01' } },
+      { placeholder: { options: { name: 'title', type: 'title', x: PT(G.side), y: PT(SC.titleY), w: PT(G.contentW), h: PT(LH[40]), fontSize: T.largeTitle, lineSpacing: LH[40], bold: true, color: C.ink, fontFace: FONT, valign: 'top', align: 'left', margin: 0, lang: LANG }, text: '章の題名 / Section title' } },
       ...foot ], slideNumber: num });
   const titleBox = { name: 'title', type: 'title', x: PT(G.side), y: PT(G.top), w: PT(G.contentW), h: PT(G.titleH), fontSize: T.title1, lineSpacing: LH[32], bold: true, color: C.ink, fontFace: FONT, valign: 'top', align: 'left', margin: 0, lang: LANG };
   const title = { placeholder: { options: titleBox, text: 'スライドの題名 / Slide title' } };
@@ -226,7 +235,7 @@ async function build() {
   s.addText('DS1 スライドの規定', { placeholder: 'title' });
   s.addText('ひな形の使い方の見本 / How to use the DS1 slide template', { placeholder: 'subtitle' });
   s.addText('2026-11-19・DS1', { placeholder: 'meta' });
-  s.addNotes('表紙。題名は40 pt・太字・ブランドの紺。しるしは PDF の表紙と同じ大きさ。');
+  s.addNotes('表紙。題名は 40 pt・太字・黒で、下に紺の太い罫。下の紺の帯に発表者と日付を白で入れる。');
 
   pres.addSection({ title: '決まり / Rules' });
   s = pres.addSlide({ masterName: 'DS1 区切り / Section', sectionTitle: '決まり / Rules' });

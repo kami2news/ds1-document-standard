@@ -23,7 +23,8 @@ const styles = {
 
   default: {
     document: { run: { font: F, size: PT(10), color: C.ink, language: LANG }, paragraph: { spacing: { line: LINE(1.7), before: 0, after: 120 } } },
-    title: { run: { font: F, size: PT(28), bold: true, color: C.brand }, paragraph: { spacing: { before: 0, after: 240, line: LINE(1.3) }, keepNext: true } },
+    // 表紙の題名: 黒の太字、下に紺の太い罫（2026-12-04。KM1 D66 の紺の筋と同じ考え）/ ink title over a thick navy rule
+    title: { run: { font: F, size: PT(28), bold: true, color: C.ink }, paragraph: { spacing: { before: MM(42), after: 240, line: LINE(1.3) }, keepNext: true, border: { bottom: { style: d.BorderStyle.SINGLE, size: 24, color: C.brand, space: 8 } } } },
     heading1: { run: { font: F, size: PT(20), bold: true, color: C.brand }, paragraph: { pageBreakBefore: true, keepNext: true, spacing: { before: 0, after: 240, line: LINE(1.3) }, border: { bottom: { style: d.BorderStyle.SINGLE, size: 16, color: C.brand, space: 4 } } } },
     heading2: { run: { font: F, size: PT(13), bold: true, color: C.ink }, paragraph: { keepNext: true, spacing: { before: 360, after: 120, line: LINE(1.4) } } },
     heading3: { run: { font: F, size: PT(11), bold: true, color: C.ink }, paragraph: { keepNext: true, spacing: { before: 240, after: 80, line: LINE(1.7) } } },
@@ -42,10 +43,6 @@ const numbering = { config: [
   { reference: 'km1-num', levels: [{ level: 0, format: d.LevelFormat.DECIMAL, text: '%1.', alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 400, hanging: 300 } } } }] },
 ] };
 
-// 表紙のしるし: PDF と同じ 22 × 6mm の紺の帯。文字を使わない塗りの段落なので読み上げに出ない
-// Cover mark: the same 22 × 6mm navy bar as the PDF, drawn as paragraph shading (no text, nothing read aloud)
-const MARK = () => new d.Paragraph({ spacing: { before: MM(30), after: MM(6), line: MM(6), lineRule: d.LineRuleType.EXACT },
-  indent: { right: MM(210 - 34 - 22) }, shading: { type: d.ShadingType.CLEAR, color: 'auto', fill: C.brand }, children: [] });
 const P = (text, o = {}) => new d.Paragraph(Object.assign({ children: [new d.TextRun(text)] }, o));
 const EN = text => new d.Paragraph({ style: 'KM1English', children: [new d.TextRun(text)] });
 const LI = (text, ref = 'km1-bullet') => new d.Paragraph({ numbering: { reference: ref, level: 0 }, children: [new d.TextRun(text)] });
@@ -111,7 +108,6 @@ function makeDoc(title, sections, description) {
   const W = MM(210 - 34);
   // 1) ひな形 / template
   await finish(makeDoc('DS1 文書のひな形 / DS1 document template', [page('文書名 / Document name', 'YYYY-MM-DD', [
-    MARK(),
     new d.Paragraph({ heading: d.HeadingLevel.TITLE, children: [new d.TextRun('文書の題名 / Title')] }),
     new d.Paragraph({ style: 'Subtitle', children: [new d.TextRun('副題 / Subtitle')] }),
     new d.Paragraph({ style: 'KM1Meta', children: [new d.TextRun('YYYY-MM-DD・作成者 / Author')] }),
@@ -122,7 +118,6 @@ function makeDoc(title, sections, description) {
   // 2) 見本 / sample
   const date = '2026-11-13', name = 'DS1 文書の規定 見本';
   const kids = [
-    MARK(),
     new d.Paragraph({ heading: d.HeadingLevel.TITLE, children: [new d.TextRun('DS1 文書の規定')] }),
     new d.Paragraph({ style: 'Subtitle', children: [new d.TextRun('Word のひな形の使い方の見本 / How to use the DS1 Word template')] }),
     new d.Paragraph({ style: 'KM1Meta', children: [new d.TextRun(date + '・DS1')] }),
@@ -132,7 +127,7 @@ function makeDoc(title, sections, description) {
     EN('Body is 10pt with 1.7 leading. Use only the built-in Heading 1–4 styles; never fake headings with bold text.'),
     new d.Paragraph({ heading: d.HeadingLevel.HEADING_2, children: [new d.TextRun('1.1 大きさの表 / Size table')] }),
     table([['役割 / Role', '大きさ / Size', 'スタイル / Style'],
-      ['表紙の題名', '28pt・太字・紺', '表題 / Title'],
+      ['表紙の題名', '28pt・太字・下に紺の太い罫', '表題 / Title'],
       ['章（大見出し）', '20pt・太字・紺、下に 2pt の線', '見出し 1 / Heading 1'],
       ['節（中見出し）', '13pt・太字', '見出し 2 / Heading 2'],
       ['小見出し', '11pt・10pt・太字', '見出し 3・4'],
