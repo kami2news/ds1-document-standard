@@ -5,10 +5,10 @@
 必要 / Requires: pypdf (pip install pypdf)
 
 DS1「PDF の規定」のうち、機械で確かめられる項目を調べる。PDF/UA-1 の Matterhorn Protocol のうち
-機械判定できる条件の一部（番号を併記）と、DS1 独自の項目（KM-）を扱う。
+機械判定できる条件の一部（番号を併記）と、DS1 独自の項目（DS-）を扱う。
 人の目で見る項目（読む順の正しさ、代替テキストの中身、色の使い方など）は調べない。
 Checks the machine-testable part of the DS1 PDF rules: a subset of the PDF/UA-1 Matterhorn
-machine-testable failure conditions (numbers given) plus DS1-specific items (KM-).
+machine-testable failure conditions (numbers given) plus DS1-specific items (DS-).
 It does not check human-judgment items (reading order, alt-text quality, color use).
 結果 / Result: FAIL があれば終了コード 1 / exit code 1 if any FAIL.
 """
@@ -48,12 +48,12 @@ def check(path):
     info = r.metadata or {}
 
     # 暗号化 / encryption
-    res('KM-SEC', not r.is_encrypted, '暗号化・パスワードなし / not encrypted (支援技術を妨げない / no barrier for assistive tech)')
+    res('DS-SEC', not r.is_encrypted, '暗号化・パスワードなし / not encrypted (支援技術を妨げない / no barrier for assistive tech)')
 
     # タグ / tagged
     mi = obj(root.get('/MarkInfo', {})) or {}
     res('01-005', bool(mi.get('/Marked')), 'タグ付き PDF（MarkInfo /Marked true）/ tagged PDF')
-    res('KM-TREE', '/StructTreeRoot' in root, '構造木がある / has a structure tree')
+    res('DS-TREE', '/StructTreeRoot' in root, '構造木がある / has a structure tree')
 
     # 言語 / language
     lang = str(root.get('/Lang', '') or '')
@@ -61,7 +61,7 @@ def check(path):
 
     # 題名 / title
     title = str(info.get('/Title', '') or '').strip()
-    res('KM-TITLE', bool(title) and not re.search(r'\.(docx?|pptx?|html?|pdf)$|^untitled|^無題', title, re.I),
+    res('DS-TITLE', bool(title) and not re.search(r'\.(docx?|pptx?|html?|pdf)$|^untitled|^無題', title, re.I),
         f'題名が入っている（ファイル名ではない）"{title}" / meaningful title')
     vp = obj(root.get('/ViewerPreferences', {})) or {}
     res('07-001', bool(vp.get('/DisplayDocTitle')), 'ウィンドウに題名を表示（DisplayDocTitle）/ DisplayDocTitle true')
@@ -77,7 +77,7 @@ def check(path):
     # しおり / outline
     n = len(r.pages)
     has_outline = '/Outlines' in root and obj(root['/Outlines']).get('/First') is not None
-    res('KM-OUTLINE', has_outline or n < 9, f'{n} ページ。9 ページ以上ならしおり（目次）が必要 / bookmarks required at 9+ pages', 'FAIL')
+    res('DS-OUTLINE', has_outline or n < 9, f'{n} ページ。9 ページ以上ならしおり（目次）が必要 / bookmarks required at 9+ pages', 'FAIL')
 
     # 判型 / page size
     bad = []
@@ -85,7 +85,7 @@ def check(path):
         w, h = float(p.mediabox.width), float(p.mediabox.height)
         a, b = sorted((w, h))
         if not (abs(a - A4[0]) < 3 and abs(b - A4[1]) < 3): bad.append((i + 1, round(w), round(h)))
-    res('KM-SIZE', not bad, 'すべて A4（縦か横）/ all A4' + (f' 例外 {bad[:3]}' if bad else ''), 'WARN')
+    res('DS-SIZE', not bad, 'すべて A4（縦か横）/ all A4' + (f' 例外 {bad[:3]}' if bad else ''), 'WARN')
 
     # フォント埋め込み / font embedding
     notemb = set()
@@ -107,7 +107,7 @@ def check(path):
         try: t = (p.extract_text() or '').strip()
         except Exception: t = 'x'
         if len(t) < 5: empty.append(i + 1)
-    res('KM-TEXT', not empty, '全ページに文字がある（画像だけのページなし）/ every page has real text' + (f' 文字なし p.{empty[:10]}' if empty else ''), 'WARN')
+    res('DS-TEXT', not empty, '全ページに文字がある（画像だけのページなし）/ every page has real text' + (f' 文字なし p.{empty[:10]}' if empty else ''), 'WARN')
 
     # 構造の中身 / structure contents
     if '/StructTreeRoot' in root:
@@ -132,7 +132,7 @@ def check(path):
         tables = [d for (s0, d, _), s in zip(els, types) if s == '/Table']
         th = types.count('/TH')
         res('15-KM', not tables or th > 0, f'表 {len(tables)} 個、見出しセル TH {th} 個 / tables: {len(tables)}, TH cells: {th}')
-        res('KM-LIST', False, f'リスト L {types.count("/L")}、段落 P {types.count("/P")}、リンク Link {types.count("/Link")} / structure counts', 'INFO')
+        res('DS-LIST', False, f'リスト L {types.count("/L")}、段落 P {types.count("/P")}、リンク Link {types.count("/Link")} / structure counts', 'INFO')
 
     # リンク注釈 / link annotations
     links = nocont = 0
@@ -159,16 +159,16 @@ def check(path):
                 # 折り返し: 前の行が長く（30 字以上）、次の行が左の端から始まる / a real wrap: long line, next starts at the margin
                 if _re.search(r'\s{3,}\d+$', a_): continue   # 目次のページ番号 / TOC page numbers
                 if len(a_.strip()) >= 30 and _re.search(r'\d$', a_) and _re.match(r'\s{0,2}' + UNITS + r'(?![A-Za-z])', b_): brk.append(f'p{i + 1}「…{a_[-8:]}／{b_.strip()[:6]}…」')
-        res('KM-UNITBRK', not brk, ('数と単位が行で分かれている（改行しない空白 U+00A0 を入れる。gen/nbsp.py）: ' + '、'.join(brk[:5]) if brk else '数と単位が行で分かれていない') + ' / number and unit split across lines')
+        res('DS-UNITBRK', not brk, ('数と単位が行で分かれている（改行しない空白 U+00A0 を入れる。gen/nbsp.py）: ' + '、'.join(brk[:5]) if brk else '数と単位が行で分かれていない') + ' / number and unit split across lines')
         # 短い文書の空きページ: 8 ページ以下の文書で、表紙（1 ページ目）以外に文字が 300 字未満のページ
         # sparse pages in short documents (≤8 pages): any page after the first with under 300 characters
         if n <= 8:
             sparse = [i + 1 for i, t in enumerate(pages) if i > 0 and len(_re.sub(r'\s', '', t)) < 300]
-            res('KM-SPARSE', not sparse, (f'中身の少ないページ {sparse}。短い文書は表紙を付けず、章で改ページしない（pdf.md §5、body.short）' if sparse else '中身の少ないページはない') + ' / sparse pages in a short document')
+            res('DS-SPARSE', not sparse, (f'中身の少ないページ {sparse}。短い文書は表紙を付けず、章で改ページしない（pdf.md §5、body.short）' if sparse else '中身の少ないページはない') + ' / sparse pages in a short document')
 
     # 大きさ / size
     mb = os.path.getsize(path) / 1048576
-    res('KM-SIZEMB', mb <= 10 or mb / max(n, 1) <= 0.3, f'{mb:.1f} MB（{n} ページ、1 ページ {mb / max(n, 1) * 1024:.0f} KB）。目安: 10 MB 以下か 1 ページ 300 KB 以下 / size budget', 'WARN')
+    res('DS-SIZEMB', mb <= 10 or mb / max(n, 1) <= 0.3, f'{mb:.1f} MB（{n} ページ、1 ページ {mb / max(n, 1) * 1024:.0f} KB）。目安: 10 MB 以下か 1 ページ 300 KB 以下 / size budget', 'WARN')
     return R
 
 if __name__ == '__main__':
