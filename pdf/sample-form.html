@@ -1,0 +1,74 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>出店申込書</title>
+<link rel="stylesheet" href="ds1-print.css">
+<style>
+/* 見本の文書（架空）。DS1 の紙の用紙の型（pdf.md §14、D51）。団体名・人名はすべて架空 */
+@page{@top-left{content:"出店申込書"}@top-right{content:"2026-11-30"}}
+@page:first{@top-left{content:none}@top-right{content:none}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+</style></head><body class="short">
+
+<header class="titleblock">
+  <div class="kicker">みなと商店会　冬の市</div>
+  <h1 class="title">出店申込書</h1>
+  <div class="meta"><span>提出先 商店会の事務所（さくら台 1-2-3）</span><span>締め切り 2026 年 12 月 15 日（火）</span></div>
+</header>
+
+<p>黒か青のペンで、はっきり書いてください。<span class="req">必須</span> の欄は必ず書いてください。書き方は 2 ページ目の記入例を見てください。</p>
+
+<section class="chapter">
+<h2>1. 申し込む人</h2>
+<div class="pform">
+  <div class="pform__row"><div class="pform__label">店の名前<span class="req">必須</span></div><div class="pform__write"></div></div>
+  <div class="pform__row"><div class="pform__label">代表者の名前<span class="req">必須</span></div><div class="pform__write"></div></div>
+  <div class="pform__row"><div class="pform__label">電話番号<span class="req">必須</span><span class="hint">日中につながる番号</span></div><div class="pform__write pform__write--short" style="max-width:70mm"></div></div>
+  <div class="pform__row"><div class="pform__label">メール<span class="hint">あれば</span></div><div class="pform__write"></div></div>
+</div>
+
+<h2>2. 出店の内容</h2>
+<div class="pform">
+  <div class="pform__row"><div class="pform__label">出す日<span class="req">必須</span><span class="hint">当てはまるものすべて</span></div>
+    <div class="pform__choices"><span><span class="box"></span>12/26（土）</span><span><span class="box"></span>12/27（日）</span></div></div>
+  <div class="pform__row"><div class="pform__label">売るもの<span class="req">必須</span></div>
+    <div class="pform__choices"><span><span class="box"></span>食べもの</span><span><span class="box"></span>飲みもの</span><span><span class="box"></span>雑貨</span><span><span class="box"></span>その他</span></div></div>
+  <div class="pform__row"><div class="pform__label">火を使うか<span class="req">必須</span></div>
+    <div class="pform__choices"><span><span class="box"></span>使う</span><span><span class="box"></span>使わない</span></div></div>
+  <div class="pform__row"><div class="pform__label">テントの数<span class="hint">1〜3 張</span></div><div class="pform__write pform__write--short"></div></div>
+  <div class="pform__row"><div class="pform__label">商店会への連絡</div><div class="pform__write pform__write--tall"></div></div>
+</div>
+
+<div class="office" aria-label="事務の処理欄（記入しないでください）">
+  <div class="office__title">事務の処理欄（記入しないでください）</div>
+  <div class="office__grid" style="--n:4"><div class="office__cell">受付日</div><div class="office__cell">受付番号</div><div class="office__cell">区画</div><div class="office__cell">確認</div></div>
+</div>
+</section>
+
+<section class="chapter" style="break-before:page">
+<h2>3. 出店の決まり</h2>
+<ul>
+<li>出店料は 1 張 2,000 円です。当日の受付で払ってください。</li>
+<li>区画は、申し込みの順ではなく、火を使う店をまとめて決めます。決まった区画は 12 月 20 日までに電話で知らせます。</li>
+<li>火を使う店は、消火器を 1 本用意してください。当日の 9 時までに、置いた場所を係に伝えてください。</li>
+<li>ごみは持ち帰ってください。油は商店会の回収の缶に入れてください。</li>
+<li>雨のときも開きます。強い風の予報が出たときは、前日の 18 時までに中止かどうかを知らせます。</li>
+</ul>
+</section>
+
+<section class="chapter">
+<h2>4. 記入例</h2>
+<div class="example-band">記入例</div>
+<div class="pform pform--example">
+  <div class="pform__row"><div class="pform__label">店の名前<span class="req">必須</span></div><div class="pform__write">さくら焼きそば（架空）</div></div>
+  <div class="pform__row"><div class="pform__label">代表者の名前<span class="req">必須</span></div><div class="pform__write">山田 花子（架空）</div></div>
+  <div class="pform__row"><div class="pform__label">出す日<span class="req">必須</span></div>
+    <div class="pform__choices"><span><span class="box box--on" role="img" aria-label="選んだ"></span>12/26（土）</span><span><span class="box box--on" role="img" aria-label="選んだ"></span>12/27（日）</span></div></div>
+  <div class="pform__row"><div class="pform__label">火を使うか<span class="req">必須</span></div>
+    <div class="pform__choices"><span><span class="box box--on" role="img" aria-label="選んだ"></span>使う</span><span><span class="box"></span>使わない</span></div></div>
+</div>
+<p>火を使う店は、当日の 9 時までに消火器の場所を係に伝えてください。選んだ欄は塗りつぶすか、レ点を付けてください。</p>
+</section>
+
+<footer class="colophon">
+<p>この文書は DS1 の規定に沿っています。DS1 は個人の標準で、どの企業・団体の承認も受けていません。</p>
+<p>この文書は見本です。団体名・人名はすべて架空です。作成者 DS1 作成者</p>
+</footer>
+</body></html>

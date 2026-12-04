@@ -1,0 +1,79 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>秋祭り 出店の売上報告</title>
+<link rel="stylesheet" href="ds1-print.css">
+<style>
+/* 見本の文書（架空）。KM1 の PDF の規定と D47「案内表示」で作った例。名前・数字はすべて架空 */
+@page{@top-left{content:"秋祭り 出店の売上報告"}@top-right{content:"2026-11-30"}}
+@page:first{@top-left{content:none}@top-right{content:none}}
+.chart{width:100%;height:auto;display:block}
+.cols{display:flex;gap:6mm}.cols>*{flex:1}
+.task td:first-child{width:18mm}
+</style></head><body class="short">
+
+<header class="titleblock">
+  <div class="kicker">みなと商店会 青年部　報告</div>
+  <h1 class="title">秋祭り 出店の売上報告</h1>
+  <div class="meta"><span>11 月 22 日・23 日の 2 日間</span><span>版 2026-11-30　作成 山田 花子（架空）</span></div>
+</header>
+
+<section class="chapter">
+<h2>1. まとめ</h2>
+<div class="lead" role="group" aria-label="2 日間の売上">
+  <div class="label">2 日間の売上</div>
+  <div class="row">
+    <div><span class="fig">184,600</span><span class="unit">円</span><div class="sub">目標 160,000 円の 115%</div></div>
+    <div class="side"><span class="fig" style="font-size:22pt">412</span><span class="unit">人</span><div class="sub">会計の件数</div></div>
+  </div>
+</div>
+<p>2 日間とも目標を上回った。売上の 6 割は焼きそばと飲み物で、2 日目の昼に会計の待ちが最も長くなった（最大 14 分）。待ちを減らすため、次回は会計を 2 か所にする。</p>
+
+<h3>品目ごとの売上</h3>
+<table>
+<thead><tr><th scope="col">品目</th><th scope="col" class="num">単価（円）</th><th scope="col" class="num">数</th><th scope="col" class="num">売上（円）</th><th scope="col" class="num">割合</th></tr></thead>
+<tbody>
+<tr><th scope="row">焼きそば</th><td class="num">500</td><td class="num">148</td><td class="num">74,000</td><td class="num">40.1%</td></tr>
+<tr><th scope="row">飲み物</th><td class="num">200</td><td class="num">186</td><td class="num">37,200</td><td class="num">20.2%</td></tr>
+<tr><th scope="row">フランクフルト</th><td class="num">300</td><td class="num">121</td><td class="num">36,300</td><td class="num">19.7%</td></tr>
+<tr><th scope="row">かき氷</th><td class="num">300</td><td class="num">83</td><td class="num">24,900</td><td class="num">13.5%</td></tr>
+<tr><th scope="row">くじ</th><td class="num">100</td><td class="num">122</td><td class="num">12,200</td><td class="num">6.6%</td></tr>
+<tr class="total"><th scope="row">合計</th><td class="num"></td><td class="num">660</td><td class="num">184,600</td><td class="num">100%</td></tr>
+</tbody></table>
+
+<h3>時間ごとの売上（2 日間の合計）</h3>
+<figure role="group">
+<svg class="chart" viewBox="0 56 600 152" role="img" aria-label="時間ごとの売上の棒グラフ。12 時台が 38,400 円で最も多く、10 時台が 9,800 円で最も少ない">
+  <g font-family="Hind, Noto Sans JP, sans-serif" font-size="11" fill="#616161">
+    <line x1="48" y1="180" x2="590" y2="180" stroke="#242424" stroke-width="1.5"/>
+    <line x1="48" y1="130" x2="590" y2="130" stroke="#e0e0e0"/><text x="42" y="134" text-anchor="end">20,000</text>
+    <line x1="48" y1="80" x2="590" y2="80" stroke="#e0e0e0"/><text x="42" y="84" text-anchor="end">40,000</text>
+    <text x="42" y="184" text-anchor="end">0</text>
+  </g>
+  <g fill="#8a8a8a">
+    <rect x="62" y="155.5" width="48" height="24.5"/><rect x="138" y="120" width="48" height="60"/><rect x="214" y="84" width="48" height="96" fill="#10218B"/><rect x="290" y="95" width="48" height="85"/><rect x="366" y="105" width="48" height="75"/><rect x="442" y="115" width="48" height="65"/><rect x="518" y="124" width="48" height="56"/>
+  </g>
+  <g font-family="Hind, Noto Sans JP, sans-serif" font-size="11" fill="#242424" text-anchor="middle">
+    <text x="86" y="198">10 時</text><text x="162" y="198">11 時</text><text x="238" y="198">12 時</text><text x="314" y="198">13 時</text><text x="390" y="198">14 時</text><text x="466" y="198">15 時</text><text x="542" y="198">16 時</text>
+    <text x="238" y="77" font-weight="700" fill="#10218B">38,400</text><text x="86" y="149">9,800</text>
+  </g>
+</svg>
+<figcaption>図 1　時間ごとの売上。12 時台が最も多い（38,400 円）。</figcaption>
+</figure>
+</section>
+
+<section class="chapter">
+<h2>2. 次回に向けて</h2>
+<p>反省会（11 月 28 日）で決めたことと、次回の準備の締め切り。分類の印の色は、<span class="cat" style="--c:#038387"></span>会計、<span class="cat" style="--c:#CA5010"></span>調理、<span class="cat" style="--c:#8764B8"></span>広報。</p>
+<table class="task">
+<thead><tr><th scope="col">締め切り</th><th scope="col">やること</th><th scope="col">担当（架空）</th><th scope="col" class="num">状態</th></tr></thead>
+<tbody>
+<tr><td class="num" style="text-align:left">12/1</td><td><span class="cat" style="--c:#038387"></span>会計を 2 か所にする配置案</td><td>佐藤</td><td class="num"><span class="tag-now">明日</span></td></tr>
+<tr><td class="num" style="text-align:left">12/3</td><td><span class="cat" style="--c:#CA5010"></span>焼きそばの仕込みを 1.3 倍にする</td><td>鈴木</td><td class="num"><span class="tag-soon">あと 3 日</span></td></tr>
+<tr><td class="num" style="text-align:left">12/10</td><td><span class="cat" style="--c:#8764B8"></span>出店の地図を商店会のページに載せる</td><td>山田</td><td class="num">あと 10 日</td></tr>
+</tbody></table>
+<div class="note"><b>決めたこと</b>　かき氷は 15 時以降の売上が少ないため、次回は 14 時で終える。空いた人手は会計に回す。</div>
+</section>
+
+<footer class="colophon">
+<p>この文書は DS1 の規定に沿っています。DS1 は個人の標準で、どの企業・団体の承認も受けていません。</p>
+<p>この文書は見本です。団体名・人名・数字はすべて架空です。作成者 DS1 作成者</p>
+</footer>
+</body></html>

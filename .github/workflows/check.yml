@@ -1,0 +1,31 @@
+# DS1 の検査 / DS1 checks
+# push と pull request のたびに tools/check_all.sh を流す / runs tools/check_all.sh on each push and pull request
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docs:
+    name: Office・PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: 'office/package-lock.json' }
+      - name: 外部のコマンドと日本語の書体 / system tools and CJK fonts
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update && sudo apt-get install -y poppler-utils fonts-noto-cjk
+      - run: pip install -r requirements.txt
+      - run: npm ci
+        working-directory: office
+      - name: 検査 / checks
+        run: bash tools/check_all.sh
+        env:
+          CHROME: /usr/bin/google-chrome

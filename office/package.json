@@ -1,0 +1,12 @@
+{
+  "name": "ds1-office-tools",
+  "private": true,
+  "description": "DS1 の Word・PowerPoint のひな形を作る道具 / tools to build DS1 Office templates",
+  "devDependencies": {
+    "docx": "9.8.1",
+    "pptxgenjs": "4.0.1"
+  },
+  "overrides": {
+    "image-size": "^2.1.0"
+  }
+}

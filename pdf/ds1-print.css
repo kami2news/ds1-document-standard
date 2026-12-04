@@ -1,0 +1,143 @@
+/* DS1 印刷・PDF 用テンプレート / DS1 print & PDF template
+   使い方 / Usage: HTML に読み込み、Chrome の印刷（または headless の --print-to-pdf）で PDF にする。
+   Link this from HTML and export with Chrome print (or headless --print-to-pdf).
+   文書名と版の日付は @page の 2 か所を書き換える（CSS 変数は @page の中で使えないため）。
+   Replace the document name and edition date in @page (CSS variables don't work inside @page).
+   色は KM1 のライトテーマのトークン値。 / Colors are KM1 light-theme token values. */
+
+@page{size:A4;margin:20mm 17mm;
+  @top-left{content:"文書名 / Document name";font:8pt "Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#616161}   /* ink-tertiary */
+  @top-right{content:"YYYY-MM-DD";font:8pt "Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#616161}
+  @bottom-center{content:counter(page);font:8.5pt "Noto Sans JP","Noto Sans CJK JP",sans-serif;color:#424242}}      /* ink-secondary */
+@page:first{@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+/* 綴じるとき（両面）は内側を広く / for bound double-sided documents */
+/* @page :left{margin-left:17mm;margin-right:25mm} @page :right{margin-left:25mm;margin-right:17mm} */
+
+html{font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;font-size:10pt;line-height:1.7;color:#242424;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-feature-settings:"palt"}
+body{margin:0}
+p,li,td{orphans:2;widows:2}
+p{margin:1.5mm 0 2.5mm}
+.en{display:block;color:#616161;font-size:9pt;line-height:1.55;font-feature-settings:normal}
+h1{font-size:20pt;line-height:1.3;color:#242424;margin:0 0 6mm;padding-bottom:2.5mm;border-bottom:2pt solid #242424;font-weight:700}   /* ink。案内表示（D47）: 見出しの下に太い罫 */
+h2{font-size:13pt;line-height:1.4;margin:8mm 0 3mm;padding-bottom:1.2mm;border-bottom:1pt solid #242424;break-after:avoid;font-weight:700}
+h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid;font-weight:700}
+h4{font-size:10pt;margin:4mm 0 1.5mm;break-after:avoid;font-weight:700}
+.chapter{break-before:page}
+ul,ol{padding-left:5mm;margin:1.5mm 0 3mm} li{margin:1.2mm 0}
+a{color:#10218B;text-decoration:underline;text-underline-offset:.15em}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;line-height:1.55}
+thead{display:table-header-group}          /* 見出し行をページごとに繰り返す / repeat header row on each page */
+tr{break-inside:avoid}
+/* 表は縦の罫を引かず、見出し行の下に太い罫、行の間と最後に細い罫（D47）/ no vertical rules; thick rule under the header */
+th,td{border:0;border-bottom:0.5pt solid #d1d1d1;padding:1.6mm 2mm;text-align:left;vertical-align:top;overflow-wrap:anywhere}   /* stroke */
+thead th{border-bottom:1.5pt solid #242424;font-weight:700;color:#616161}
+tbody th{font-weight:400}   /* 行の見出しは本文の太さ。太くするのは合計だけ / row headers stay regular */
+.num,td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.total>*{border-top:1.5pt solid #242424;font-weight:700}   /* 合計の行は上に太い罫 / total row */
+figure{margin:3mm 0;break-inside:avoid} figure img{display:block;max-width:100%;border:1px solid #d1d1d1}
+figcaption{font-size:8.5pt;color:#616161;margin-top:1mm}
+code{font-family:"Cascadia Mono","Noto Sans Mono CJK JP",monospace;font-size:8.6pt;background:#f0f0f0;border-radius:3px;padding:0 3px;overflow-wrap:anywhere}
+pre{background:#f5f5f5;border:1px solid #e0e0e0;border-radius:4px;padding:3mm;white-space:pre-wrap;font-size:8.8pt;line-height:1.5;break-inside:avoid}
+.note{border-top:1pt solid #242424;border-bottom:0.5pt solid #d1d1d1;padding:2mm 0;margin:4mm 0}   /* 囲まず罫で区切る（D47）/ ruled, not boxed */
+.note b{margin-right:3mm}
+/* 主役の帯（D47）: 文書でいちばん伝えたい数字 1 つ。紺の塗りに白い大きな数字 / lead band: brand-band fill, white figures */
+.lead{background:#10218B;color:#fff;border-radius:4px;padding:4mm 5mm;margin:4mm 0 6mm;break-inside:avoid}
+.lead .label{font-size:8.5pt;font-weight:700;padding-bottom:2mm;margin-bottom:3mm;border-bottom:0.75pt solid #707ab9}   /* on-brand-subtle */
+.lead .row{display:flex;align-items:flex-end;gap:8mm}
+.lead .fig{font-size:34pt;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.lead .unit{font-size:11pt;font-weight:700;margin-left:1mm}
+.lead .sub{font-size:9pt;line-height:1.5}
+.lead .side{margin-left:auto;padding-left:5mm;border-left:0.75pt solid #707ab9;text-align:right}
+/* 状態: 塗るのは今すぐのものだけ（D47）/ only urgent status is filled */
+.tag-now{display:inline-block;background:#B10E1C;color:#fff;font-size:8pt;font-weight:700;line-height:1.5;padding:0 1.5mm;border-radius:2px}   /* danger */
+.tag-soon{color:#BC4B09;font-weight:700}   /* warning-ink */
+.cat{display:inline-block;width:1.2mm;height:3.6mm;vertical-align:-0.6mm;margin-right:1.6mm;background:var(--c)}
+/* 表紙 / cover */
+.cover{height:257mm;position:relative;display:flow-root}   /* flow-root: 帯の上の余白が外にはみ出して 2 ページ目に押し出さないように */
+/* 表紙は塗らない。紺の大きな面は本文の主役の帯 1 つだけ（D48）/ the cover is not filled; the lead band is the only large navy area */
+.cover .mark{width:22mm;height:3mm;background:#10218B;margin-top:30mm}
+.cover .kicker{font-size:9pt;font-weight:700;color:#616161;margin-top:10mm}
+.cover .title{font-size:32pt;font-weight:700;line-height:1.25;margin-top:3mm;padding-bottom:5mm;border-bottom:2pt solid #242424}
+.cover .subtitle{font-size:14pt;font-weight:700;margin-top:4mm}
+/* 短い文書（本文 4 ページ以下）: 表紙を付けず、1 ページ目の上に題名の欄。章で改ページしない（D48）
+   Short documents (≤4 pages of content): a title block on page 1, no cover, no page break per chapter */
+.titleblock{margin:0 0 7mm;padding-bottom:3mm;border-bottom:2pt solid #242424}
+.titleblock .kicker{font-size:9pt;font-weight:700;color:#616161}
+.titleblock .title{font-size:24pt;font-weight:700;line-height:1.3;margin:1mm 0 0;padding:0;border:0;color:#242424}   /* 題名は h1。章は h2 から（D49）/ the title is the h1; chapters start at h2 */
+.titleblock .meta{display:flex;justify-content:space-between;gap:6mm;margin-top:2mm;font-size:9pt;color:#616161}
+body.short .chapter{break-before:auto;margin-top:9mm}
+body.short .colophon{margin-top:9mm;padding-top:2mm;border-top:0.5pt solid #d1d1d1;font-size:8.5pt;color:#616161;break-inside:avoid}
+body.short .colophon p{margin:0.5mm 0}
+.cover .meta{position:absolute;bottom:0;left:0;right:0;font-size:9pt}
+/* 目次 / table of contents */
+.toc{break-before:page} .toc ol{list-style:none;padding:0;margin:0}
+.toc li{display:flex;align-items:baseline;gap:2mm;margin:1mm 0}
+.toc li a{color:#242424;text-decoration:none}
+.toc li::after{content:"";order:1;flex:1;border-bottom:1px dotted #bdbdbd}
+.toc .pg{order:2;font-variant-numeric:tabular-nums;color:#424242}
+
+/* ===== D51: 紙の文書の型（実在の PDF を置き換えて足りなかったもの）/ paper document patterns ===== */
+
+/* 危険・警告・注意（3 段）。言葉と記号で区別し、色は補助。白黒でも語で読める
+   Hazard notices in three levels; the signal word and symbol carry the meaning, color supports it */
+.hazard{border:1pt solid var(--hz);margin:4mm 0;break-inside:avoid}
+.hazard__head{display:flex;align-items:center;gap:2mm;background:var(--hz);color:var(--hz-ink);font-size:11pt;font-weight:700;line-height:1;padding:1.6mm 3mm;letter-spacing:.1em}
+.hazard__head::before{content:"";width:5mm;height:4.4mm;flex:none;background:var(--hz-ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath fill-rule='evenodd' d='M10 0 20 18H0ZM9 6h2l-.3 6.5H9.3ZM10 13.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath fill-rule='evenodd' d='M10 0 20 18H0ZM9 6h2l-.3 6.5H9.3ZM10 13.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hazard__body{padding:2mm 3mm}
+.hazard__body p{margin:0.8mm 0}
+.hazard--danger{--hz:#B10E1C;--hz-ink:#fff}     /* danger（白と 7.1:1）: 死亡・重傷のおそれが差し迫っている */
+.hazard--warning{--hz:#BC4B09;--hz-ink:#fff}    /* warning-ink（白と 5.1:1）: 死亡・重傷のおそれがある */
+.hazard--caution{--hz:#EAA300;--hz-ink:#242424} /* cat-marigold（ink と 7.2:1）: 軽いけが・物の損害のおそれ */
+
+/* 紙に書いてもらう用紙（PDF のフォームではない）。書く欄は高さ 9mm 以上、下の罫だけ
+   Paper forms to write on by hand (not fillable PDF forms); write-in fields ≥9mm tall */
+.pform{margin:2mm 0 4mm}
+.pform__row{display:grid;grid-template-columns:34mm 1fr;align-items:end;column-gap:3mm;min-height:10mm;border-bottom:0.5pt solid #d1d1d1;break-inside:avoid}
+.pform__label{padding:1.5mm 0;font-size:9pt;font-weight:700;line-height:1.4;align-self:center}
+.pform__label .hint{display:block;font-weight:400;color:#616161;font-size:8pt}
+.pform__write{min-height:9mm;border-bottom:1pt solid #242424;margin-bottom:1.5mm}
+.pform__write--tall{min-height:24mm}
+.pform__row:has(.pform__write--tall){align-items:start}.pform__row:has(.pform__write--tall) .pform__label{align-self:start;padding-top:2mm}
+.pform__write--short{max-width:40mm}
+.pform__choices{display:flex;flex-wrap:wrap;gap:2mm 6mm;padding:2mm 0}
+.req{display:inline-block;margin-left:1.5mm;padding:0 1mm;border:0.75pt solid #B10E1C;color:#B10E1C;font-size:7.5pt;font-weight:700;line-height:1.3;vertical-align:1px}   /* 必須（文字で示す）*/
+.box{display:inline-block;width:4mm;height:4mm;border:1pt solid #242424;vertical-align:-0.8mm;margin-right:1.5mm;box-sizing:border-box}
+.box--on{background:#242424}   /* 記入例で選んだ印 / filled in the example only */
+.pform__group{margin:5mm 0 1mm;font-size:10pt;font-weight:700;border-bottom:1pt solid #242424;padding-bottom:1mm}
+/* 記入例: 書いた文字は紺で、上に「記入例」と出す / filled-in example, shown in brand-ink */
+.pform--example .pform__write{color:#10218B;font-size:11pt;padding:1mm 1mm 0.5mm}
+.example-band{display:inline-block;border:1pt solid #10218B;color:#10218B;font-size:9pt;font-weight:700;padding:0.5mm 2mm;margin-bottom:2mm}
+/* 事務の処理欄は表でなく格子。破線で区切り、書く人に「書かない」とわかるように
+   Office-use area as a dashed-off grid, not a table */
+.office{margin-top:6mm;border-top:1pt dashed #616161;padding-top:2mm;break-inside:avoid}
+.office__title{font-size:8pt;font-weight:700;color:#616161;margin-bottom:1.5mm}
+.office__grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);border:0.5pt solid #616161}
+.office__cell{min-height:14mm;border-left:0.5pt solid #616161;padding:1mm 1.5mm;font-size:7.5pt;color:#616161}
+.office__cell:first-child{border-left:0}
+
+/* 請求書・見積書: 宛先と発行者、主役の帯（請求金額）、品目の表、税率ごとの内訳、支払いの欄
+   Invoices and estimates: parties, lead band, items, tax by rate, payment block */
+.parties{display:grid;grid-template-columns:1fr auto;gap:10mm;margin:0 0 6mm;align-items:start}
+.parties__to{font-size:13pt;font-weight:700;border-bottom:1pt solid #242424;padding-bottom:1mm}
+.parties__to small{font-size:10pt;margin-left:2mm}
+.parties__from{font-size:9pt;line-height:1.6;text-align:right}
+.parties__from .reg{font-variant-numeric:tabular-nums}
+table.taxsum{width:auto;margin-left:auto;min-width:95mm}
+table.taxsum th,table.taxsum td{padding:1mm 2mm}
+.mark-reduced::after{content:"※";margin-left:0.5mm}   /* 軽減税率の対象 / reduced-rate item */
+.pay{display:grid;grid-template-columns:26mm 1fr;row-gap:1mm;column-gap:3mm;font-size:9pt;border-top:1pt solid #242424;padding-top:2mm;margin-top:5mm;break-inside:avoid}
+.pay dt{font-weight:700} .pay dd{margin:0}
+
+/* 図つきの手順: 番号・文・図の 3 列。1 手順を 1 ページの中に収める
+   Steps with figures: number, text, figure; a step never splits across pages */
+ol.steps{list-style:none;padding:0;margin:3mm 0;counter-reset:step}
+ol.steps>li{counter-increment:step;display:grid;grid-template-columns:9mm 1fr 52mm;column-gap:4mm;padding:3mm 0;border-bottom:0.5pt solid #d1d1d1;break-inside:avoid;margin:0}
+ol.steps>li::before{content:counter(step);font-size:18pt;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+ol.steps>li>.steps__text>:first-child{margin-top:0}
+ol.steps>li>figure{margin:0}
+ol.steps>li>figure>svg,ol.steps>li>figure>img{box-sizing:border-box;width:100%;height:auto}
+ol.steps>li.steps--nofig{grid-template-columns:9mm 1fr}
+.steps__text b{font-size:10.5pt}
