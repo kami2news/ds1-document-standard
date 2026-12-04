@@ -18,7 +18,7 @@ jobs:
       - run: git clone --depth 1 https://github.com/kami2news/km1-design-system "$RUNNER_TEMP/km1"
       - uses: actions/setup-python@v5
         with: { python-version: '3.12', cache: pip }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: '22', cache: npm, cache-dependency-path: 'office/package-lock.json' }
       - name: 外部のコマンドと日本語の書体 / system tools and CJK fonts
         run: |
