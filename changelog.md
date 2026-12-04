@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — KM1 との同期の検査・AI の入口 / KM1 sync check and AGENTS.md
+
+- **`tools/km1_sync.py`:** 道具（`ds1_pptx.js`・`ds1_docx.js`・`officecheck.py`・`ds1_patterns.py`・`ds1-print.css`）に書いた色と余白が KM1 の `tokens.json` と同じかを調べ、ずれたら落とす。名前の付いた色（`C.ink` など）は対応する KM1 のトークンと、余白（`S`）は `space-*` と比べる。`check_all.sh` と CI（KM1 を取ってくる）で毎回流す。
+- **`AGENTS.md`:** AI が DS1 で作るときの入口。対象、最初に決める 4 行、使える値（PowerPoint・Word・PDF）、やりがちな形と DS1 での形、作り方、検査、報告の形。`CLAUDE.md` から読む。
+- **検査の番号:** `pdfcheck.py` の DS1 独自の項目を `KM-` から `DS-` に変えた（`DS-UNITBRK`・`DS-SPARSE` など）。
+
 ## 2026-12-04 — DS1 を作った / DS1 created
 
 - KM1 デザインシステム（kami2news/km1-design-system）の文書の規定を切り出して、DS1 として独立させた。KM1 は画面（UI）専用、プロダクトデザインは KP1 に分けた。
