@@ -1,5 +1,9 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — 研究発表の見本 / Research talk sample
+
+- `dist/DS1_研究発表見本.pptx` を足した。`office.md` 4.7「研究の進捗」の順番どおりの 8 枚（架空のデータ）。題名で結論を言い、途中結果は図 1 つと「暫定」、比べる中身はカード、今後の予定は状態を言葉で書いた表。`ds1_pptx.js` が作り、`officecheck.py` で FAIL・WARN 0。
+
 ## 2026-12-04 — KM1 との同期の検査・AI の入口 / KM1 sync check and AGENTS.md
 
 - **`tools/km1_sync.py`:** 道具（`ds1_pptx.js`・`ds1_docx.js`・`officecheck.py`・`ds1_patterns.py`・`ds1-print.css`）に書いた色と余白が KM1 の `tokens.json` と同じかを調べ、ずれたら落とす。名前の付いた色（`C.ink` など）は対応する KM1 のトークンと、余白（`S`）は `space-*` と比べる。`check_all.sh` と CI（KM1 を取ってくる）で毎回流す。

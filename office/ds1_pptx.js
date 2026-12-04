@@ -357,6 +357,85 @@ async function build() {
   await pres.writeFile({ fileName: f }); await applyTheme(f, THEME); await fixTheme(f);
   console.log('ok', f);
 
+  // 2b) 研究発表の見本（研究の進捗、office.md §4.7）。データは架空 / research progress talk sample (fictional data)
+  {
+    const rp = new pptxgen(); props(rp, 'DS1 研究発表の見本（研究の進捗）/ DS1 research talk sample'); layouts(rp, '中間発表 見本（架空のデータ）');
+    const NOTE = 'この見本のデータと名前は架空です（DS1 の見本）。';
+    // 見出しと説明のカードを横に並べる（高さは一番高い中身に合わせる、office.md §4.3）/ a row of heading+text cards
+    const cards = (sl, items, span, lines) => {
+      const ch = PAD + LH[24] + S.md + lines * LH[24] + PAD;
+      items.forEach(([h, d], i) => {
+        const x = colX(i * span), w = spanW(span);
+        card(sl, x, G.bodyTop, w, ch, C.muted, `card-${i + 1}`);
+        box(sl, [t(h, { bold: true, breakLine: true, paraSpaceAfter: S.md }), t(d, { color: C.ink2 })], x + PAD, G.bodyTop + PAD, w - 2 * PAD, ch - 2 * PAD,
+          { fontSize: T.body, lineSpacing: LH[24], color: C.ink, objectName: `card-text-${i + 1}` });
+      });
+    };
+    let r = rp.addSlide({ masterName: 'DS1 表紙 / Title' });
+    r.addText('A湖の結氷は40年で9日遅くなった', { placeholder: 'title' });
+    r.addText('結氷日の記録の整理と気温との関係（中間発表）', { placeholder: 'subtitle' });
+    r.addText('2026-12-10・環境地球科学ゼミ・DS1 作成者', { placeholder: 'meta' });
+    r.addNotes('表紙。題名に結論を書く。' + NOTE);
+
+    r = rp.addSlide({ masterName: 'DS1 題名と本文 / Title and content' });
+    r.addText('要約: 遅れは12月の気温で半分ほど説明できる', { placeholder: 'title' });
+    r.addText([
+      li('目的: A湖の全面結氷日が遅くなった理由を調べる', { paraSpaceBefore: 0 }),
+      li('分かったこと: 40年で9日遅れ、12月の平均気温と関係がある（暫定）'),
+      li('次にすること: 風と積雪の記録を足して残りを調べる', { breakLine: false }),
+    ], { placeholder: 'body' });
+    r.addNotes('要約は3行。目的・いま分かったこと・次にすること（office.md §4.7）。' + NOTE);
+
+    r = rp.addSlide({ masterName: 'DS1 題名だけ / Title only' });
+    r.addText('前回から記録の欠けを埋め、気温と比べた', { placeholder: 'title' });
+    cards(r, [['前回（11/12）', '1985〜2025年の記録を集めた。欠けが6年あった'], ['今回', '近くの観測所の記録で欠けを埋め、12月の平均気温と比べた']], 6, 2);
+    r = rp.addSlide({ masterName: 'DS1 図と説明 / Figure and text' });
+    r.addText('結氷日は1985年から9日遅くなった', { placeholder: 'title' });
+    const years = ['1985', '1990', '1995', '2000', '2005', '2010', '2015', '2020', '2025'];
+    r.addChart(rp.charts.LINE, [{ name: '全面結氷日（1月1日からの日数）', labels: years, values: [18, 19, 21, 20, 23, 24, 25, 26, 27] }], Object.assign({}, chartOpt, {
+      x: PT(colX(0)), y: PT(G.bodyTop), w: PT(spanW(7)), h: PT(G.bodyH), chartColors: ['10218B'], showLegend: false, lineSize: 3, lineDataSymbolSize: 8,
+      dataLabelPosition: 't', valAxisMinVal: 10, valAxisMaxVal: 30,
+      altText: '全面結氷日の折れ線グラフ（架空）。1月1日からの日数で、1985年18日、1990年19日、1995年21日、2000年20日、2005年23日、2010年24日、2015年25日、2020年26日、2025年27日。' }));
+    r.addText([ t('縦軸は1月1日からの日数', { bullet: true, breakLine: true }), t('5年おきの値（暫定）', { bullet: true, breakLine: true }),
+      t('2000年だけ早い', { bullet: true }) ], { placeholder: 'text' });
+    r.addNotes('途中結果は1枚に図1つ。暫定の値は「暫定」と書く。' + NOTE);
+
+    r = rp.addSlide({ masterName: 'DS1 題名だけ / Title only' });
+    r.addText('40年の遅れは9日、10年に約2日', { placeholder: 'title' });
+    box(r, '9日', G.side, G.bodyTop, spanW(6), LH[68], { fontSize: T.display, bold: true, color: C.brand, objectName: 'hero-number' });
+    box(r, [t('1985年から2025年の遅れ（暫定）', { bold: true, breakLine: true }), t('5年おきの値を直線に当てはめた傾きから', { color: C.ink2 })],
+      G.side, G.bodyTop + LH[68] + S.md, G.contentW, 2 * LH[24], { fontSize: T.body, lineSpacing: LH[24], color: C.ink, objectName: 'hero-label' });
+
+    r = rp.addSlide({ masterName: 'DS1 題名だけ / Title only' });
+    r.addText('気温で説明できるのは遅れの半分ほど', { placeholder: 'title' });
+    cards(r, [['分かったこと', '12月が暖かい年ほど遅い。相関は0.6（暫定）'], ['まだ言えないこと', '残りの半分の理由と、2000年だけ早い理由']], 6, 2);
+    r = rp.addSlide({ masterName: 'DS1 題名と本文 / Title and content' });
+    r.addText('相談したいこと', { placeholder: 'title' });
+    r.addText([
+      li('欠けた年を近くの観測所の記録で埋めてよいか', { paraSpaceBefore: 0 }),
+      li('風の記録は日平均と最大のどちらを使うか'),
+      li('5年おきでなく毎年の値で見るべきか', { breakLine: false }),
+    ], { placeholder: 'body' });
+    r = rp.addSlide({ masterName: 'DS1 題名だけ / Title only' });
+    r.addText('今後の予定', { placeholder: 'title' });
+    const hd2 = o => Object.assign({ bold: true, fill: { color: 'F0F0F0' }, color: C.ink, fontSize: T.small }, o || {});
+    const c2 = (v, o) => ({ text: v, options: Object.assign({ fontSize: T.small, color: C.ink }, o || {}) });
+    const plan = [
+      [c2('やること', hd2()), c2('時期', hd2()), c2('状態', hd2())],
+      [c2('欠けた年の埋め方を決める'), c2('12月'), c2('進行中')],
+      [c2('風と積雪の記録を集める'), c2('12月〜1月'), c2('未着手')],
+      [c2('毎年の値で傾きを出し直す'), c2('1月'), c2('未着手')],
+      [c2('結氷日の記録の整理'), c2('11月'), c2('完了')],
+    ];
+    r.addTable(plan, { x: PT(G.side), y: PT(G.bodyTop), w: PT(G.contentW), colW: [PT(6 * (G.col + G.gap)), PT(3 * (G.col + G.gap)), PT(spanW(3))],
+      border: { type: 'solid', pt: 1, color: 'D1D1D1' }, rowH: PT(G.bodyH / 8), valign: 'middle', margin: [0, PT(S.lg), 0, PT(S.lg)], fontFace: FONT });
+    r.addNotes('状態は言葉で（未着手・進行中・完了）。' + NOTE + '\n' + KM1_NOTICE_JA);
+
+    const rf = path.join(OUT, 'DS1_研究発表見本.pptx');
+    await rp.writeFile({ fileName: rf }); await applyTheme(rf, THEME); await fixTheme(rf);
+    console.log('ok', rf);
+  }
+
   // 3) 表示バッジの部品 / attribution badge parts: コピーして自分のスライドに貼る（リンクも一緒に移る）
   {
     const pp = new pptxgen(); props(pp, 'KM1 表示バッジ（GitHub へのリンク付き）/ KM1 attribution badges'); layouts(pp, 'KM1 表示バッジ');

@@ -32,7 +32,7 @@ DS1 は、自分が作る **PDF・Word・PowerPoint** の決まりをまとめ�
 
 ## すぐ使う / Quick start
 
-- **Word・PowerPoint:** `dist/DS1_文書.dotx`・`dist/DS1_スライド.potx` から始める。見本は `dist/DS1_文書見本.docx`・`dist/DS1_スライド見本.pptx`。グラフの模様は `dist/KM1_グラフの模様.zip`。
+- **Word・PowerPoint:** `dist/DS1_文書.dotx`・`dist/DS1_スライド.potx` から始める。見本は `dist/DS1_文書見本.docx`・`dist/DS1_スライド見本.pptx`、研究発表（中間発表）の見本は `dist/DS1_研究発表見本.pptx`。グラフの模様は `dist/KM1_グラフの模様.zip`。
 - **PDF:** `pdf/template.html` と `pdf/ds1-print.css` で HTML を書き、Chrome で PDF に書き出して `python3 pdf/ds1_finish.py` で仕上げる（`pdf.md` 8 章）。
 - **検査:** `python3 office/officecheck.py <ファイル>`、`python3 pdf/pdfcheck.py <ファイル>`。FAIL を 0 にする。全部まとめては `bash tools/check_all.sh`。
 

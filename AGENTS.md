@@ -79,7 +79,7 @@
 
 ## 5. 作り方 / How to make one
 
-- **PowerPoint:** `dist/DS1_スライド.potx` から作る。レイアウトは 6 つ（表紙・区切り・題名と本文・2 段・図と説明・題名だけ）のどれか。研究発表の中身の順番は `office.md` 4.7。道具で作るときは `office/ds1_pptx.js` の組み方を写す（`pptxgenjs`）。
+- **PowerPoint:** `dist/DS1_スライド.potx` から作る。レイアウトは 6 つ（表紙・区切り・題名と本文・2 段・図と説明・題名だけ）のどれか。研究発表の中身の順番は `office.md` 4.7、見本は `dist/DS1_研究発表見本.pptx`（研究の進捗、8 枚）。道具で作るときは `office/ds1_pptx.js` の組み方を写す（`pptxgenjs`）。
 - **Word:** `dist/DS1_文書.dotx` から作る。道具で作るときは `office/ds1_docx.js`（`docx`）。
 - **PDF:** `pdf/template.html` を写して中身を書き、Chrome で書き出して `pdf/ds1_finish.py` で文書情報を足す（`pdf.md` 8 章）。見本は `pdf/sample-report.html`（報告書）・`sample-invoice.html`（請求書）・`sample-manual.html`（手順書）・`sample-form.html`（紙の用紙）。
 
