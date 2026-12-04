@@ -1,5 +1,5 @@
 # DS1 の道具に要る Python のパッケージ / Python packages used by DS1's tools
 # pip install -r requirements.txt（Python 3.10 以上 / 3.10+）
-lxml==6.1.3            # Office の検査 / Office checks
+lxml==6.2.1            # Office の検査 / Office checks
 pypdf==7.1.1           # PDF の仕上げと検査 / PDF finishing and checks
 pillow==12.3.0         # グラフの模様・画像の検査 / chart patterns, image checks
